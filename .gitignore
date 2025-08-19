@@ -1,0 +1,11 @@
+# Ignore local/sensitive files
+My workflow (1).json
+*.png
+.env
+*.env
+*.log
+node_modules/
+dist/
+build/
+
+
