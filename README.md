@@ -1,35 +1,38 @@
 ## n8n Telegram AI Assistant (Template)
 
-Bu repo, n8n üzerinde Telegram tetikleyicili bir AI asistan akışının temizlenmiş (sanitize) şablonunu içerir.
+This repository contains a sanitized template for an n8n AI assistant workflow triggered by Telegram.
 
-### İçerik
-- `workflow.template.json`: Kimlik bilgilerinden arındırılmış akış dosyası (GitHub'a uygundur).
-- `.gitignore`: Özel/yerel dosyaları dışlar.
+### Contents
 
-### Gereksinimler
-- n8n (1.50+ önerilir)
-- Gerekli düğümler: Telegram, OpenAI (LangChain), Gmail Tool, Google Calendar Tool, Switch, Set
+- `workflow.template.json` contains the workflow with credentials removed.
+- `.gitignore` excludes private and local files.
 
-### Kurulum (n8n içinde)
-1. `workflow.template.json` dosyasını içe aktarın (Import).
-2. n8n UI'da aşağıdaki kimlik bilgilerini oluşturun ve düğümlere atayın:
+### Requirements
+
+- n8n (1.50 or later recommended)
+- Telegram, OpenAI (LangChain), Gmail Tool, Google Calendar Tool, Switch, and Set nodes
+
+### Setup in n8n
+
+1. Import `workflow.template.json`.
+2. Create the following credentials in the n8n UI and assign them to the corresponding nodes.
    - Telegram API Bot Token
    - OpenAI API Key
    - Gmail OAuth2
    - Google Calendar OAuth2
-3. Google Calendar düğümlerindeki e‑posta adresini kendi takvim hesabınızla güncelleyin.
-4. Hafıza (Simple Memory) `sessionKey` alanı sohbet bazlıdır: `={{ $('Telegram Trigger').item.json.message.chat.id }}` (dokunmayın).
+3. Update the email address in the Google Calendar nodes to match your own calendar account.
+4. Keep the Simple Memory `sessionKey` scoped to the Telegram chat. Use `={{ $('Telegram Trigger').item.json.message.chat.id }}`.
 
-### Notlar ve İpuçları
-- Ses mesajı transkripsiyonu için Telegram "Get a file" düğümünde indirme (download) seçeneğini etkinleştirin ve transcribe düğümünün binary kaynağını bu dosyaya yönlendirin.
-- Telegram karakter sınırına takılmamak için uzun yanıtları bölmeyi düşünebilirsiniz.
-- Kişisel verileri ve token'ları asla repoya koymayın. Bu şablon zaten kimlik bilgilerini içermez.
+### Notes
 
-### Güvenlik
-- Bu repoya gizli anahtar eklemeyin.
-- Yayınladıktan sonra n8n tarafında webhook/credential döndürmeleri yapmanız önerilir.
+- To transcribe voice messages, enable downloads in the Telegram **Get a file** node and select the downloaded file as the transcription node's binary input.
+- Split long responses to stay within Telegram's character limit.
+- Keep personal data and tokens out of the repository. The template ships without credentials.
 
-### Lisans
+### Security
+
+Keep secret keys out of the repository. After publishing, consider rotating the n8n webhook and credentials.
+
+### License
+
 MIT
-
-
